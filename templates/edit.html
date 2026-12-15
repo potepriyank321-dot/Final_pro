@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Registration</title>
+</head>
+<body>
+
+    {% include 'nav.html' %}
+
+    <h2>Edit Registration Form</h2>
+
+    <form method="post" action="/form_update/">
+
+        {% csrf_token %}
+
+        {% for i in data %}
+
+        <input type="hidden" name="id" value="{{i.id}}" >
+
+        <input type="text" name="fullname" value="{{i.fullname}}" placeholder="Fullname"><br><br>
+
+        <input type="email" name="email" value="{{i.email}}" placeholder="Email"><br><br>
+
+        <input type="password" name="password" value="{{i.password}}" placeholder="Password"><br><br>
+
+        <input type="text" name="contact" value="{{i.contact}}" placeholder="Contact"><br><br>
+
+        <input type="text" name="city" value="{{i.city}}" placeholder="City"><br><br>
+
+        {% endfor %}
+
+        <button type="submit">Update</button>
+
+    </form>
+
+</body>
+</html>

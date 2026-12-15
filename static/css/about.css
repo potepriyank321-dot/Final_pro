@@ -1,0 +1,142 @@
+
+body {
+    background: linear-gradient(135deg, #0f0f14, #1c1b29);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    color: #e5e5e5;
+}
+
+/* Main Container */
+
+.about-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Main Heading */
+
+h1 {
+    color: #c084fc;
+    font-size: 40px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+/* Introduction */
+
+.intro {
+    max-width: 850px;
+    margin: auto;
+    color: #bdbdc7;
+    font-size: 17px;
+    line-height: 1.8;
+    padding: 15px;
+}
+
+/* Sections */
+
+.about-section,
+.tech-section,
+.features-section {
+    background: #1e1e29;
+    padding: 30px;
+    margin: 30px 0;
+    border-radius: 15px;
+    border: 1px solid #343444;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+h2 {
+    color: #c084fc;
+    font-size: 27px;
+    margin-bottom: 20px;
+}
+
+.about-section p {
+    color: #c4c4ce;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Technology Boxes */
+
+.tech-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tech-box span {
+    background: #302b40;
+    color: #d8b4fe;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.tech-box span:hover {
+    background: #7e22ce;
+    color: white;
+    transform: translateY(-4px);
+}
+
+/* Feature Cards */
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    background: #252532;
+    padding: 25px 15px;
+    border-radius: 12px;
+    border: 1px solid #414154;
+    transition: 0.3s;
+}
+
+.feature-card h3 {
+    color: #c084fc;
+    font-size: 19px;
+}
+
+.feature-card p {
+    color: #bdbdc7;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    background: #302b40;
+}
+
+/* Responsive */
+
+@media(max-width: 768px) {
+    .feature-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+}
+
+@media(max-width: 500px) {
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-container {
+        padding: 12px;
+    }
+}
+

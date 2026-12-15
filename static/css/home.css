@@ -1,0 +1,116 @@
+/* h1{
+    color: red;
+/* } */
+/* body {
+    background: linear-gradient(135deg, #134e4a, #0f766e, #115e59);
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+} */ 
+
+/* h1 {
+    color: #fef3c7;
+    font-size: 52px;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 180px;
+    letter-spacing: 1.5px;
+    text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.3);
+}
+
+img{
+    height: 100px;
+    width: 100px;
+    c
+}
+
+p1{
+    color: red;
+} */
+
+
+/* Body Styling */
+body {
+    background: linear-gradient(to right, #f3e8ff, #ffffff);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    text-align: center;
+}
+
+/* Heading */
+h1 {
+    color: #4b0082;
+    font-size: 36px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+}
+
+/* Image Styling */
+img {
+    width: 450px;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    margin: 25px auto;
+    box-shadow: 0 5px 18px rgba(75, 0, 130, 0.25);
+    transition: 0.3s;
+}
+
+img:hover {
+    transform: scale(1.03);
+}
+
+/* Paragraph Styling */
+p {
+    color: #444;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 25px auto;
+    padding: 0 15px;
+    text-align: center;
+}
+
+/* Feedback Input */
+input[type="text"] {
+    width: 400px;
+    max-width: 85%;
+    padding: 14px 18px;
+    border: 2px solid #9370db;
+    border-radius: 30px;
+    outline: none;
+    font-size: 16px;
+    display: block;
+    margin: 30px auto;
+    text-align: center;
+    transition: 0.3s;
+}
+
+/* Input Focus */
+input[type="text"]:focus {
+    border-color: #4b0082;
+    box-shadow: 0 0 10px rgba(75, 0, 130, 0.25);
+}
+
+/* Placeholder */
+input::placeholder {
+    color: #888;
+    text-align: center;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    h1 {
+        font-size: 27px;
+    }
+
+    img {
+        width: 90%;
+        height: auto;
+    }
+
+    p {
+        font-size: 15px;
+    }
+}
