@@ -4,94 +4,161 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login Page</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
+        * {
             margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
+       body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #d9dadd;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
         .login-box {
-            background-color: white;
-            padding: 35px;
-            width: 350px;
-            border-radius: 12px;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            background: #ffffff;
+            padding: 40px 35px;
+            width: 380px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            border: 1px solid #dedfe3;
         }
 
         h2 {
             text-align: center;
-            color: #333;
-            margin-bottom: 25px;
+            color: #292d32;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #343940;
+            font-weight: 600;
         }
 
         input {
             width: 100%;
-            padding: 12px;
-            margin-bottom: 18px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #d1d3d6;
+            border-radius: 7px;
+            background: #f9f9fa;
+            font-size: 14px;
             outline: none;
+            transition: 0.3s;
         }
 
         input:focus {
-            border-color: #667eea;
+            border-color: #555b63;
+            background: #ffffff;
+            box-shadow: 0 0 5px rgba(52, 57, 64, 0.15);
         }
 
         button {
             width: 100%;
-            padding: 12px;
-            background-color: #667eea;
+            padding: 13px;
+            background: #343940;
             color: white;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
+            transition: 0.3s;
         }
 
         button:hover {
-            background-color: #4c5fd5;
+            background: #17191f;
         }
 
         p {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 22px;
+            color: #777;
+            font-size: 14px;
         }
 
         a {
-            color: #667eea;
+            color: #343940;
+            font-weight: 600;
             text-decoration: none;
         }
-    </style>
 
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 450px) {
+            .login-box {
+                width: 100%;
+                padding: 30px 22px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
     <div class="login-box">
 
-        <h2>Login Form</h2>
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to your account</p>
 
-        <form method="post" action="/logincheck/">
-                {% csrf_token %}
+        <form method="post" action="/logincheck/" onsubmit="return validateForm()">
 
-        <input type="email" name="email" placeholder="Enter Your Email">
-        
-        <input type="password" name="password" placeholder="Enter Your Password">
+            {% csrf_token %}
 
-            <button type="submit">Login</button>
+            <label>Email Address</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Enter your email">
+
+            <label>Password</label>
+            <input type="password" id="password" name="password"
+                   placeholder="Enter your password">
+
+            <button type="submit" id="loginBtn">Login</button>
 
         </form>
 
+        <p>Welcome! Please enter your details.</p>
+
     </div>
+
+    <script>
+        function validateForm() {
+
+            let email = document.getElementById("email").value.trim();
+            let password = document.getElementById("password").value.trim();
+
+            if (email === "") {
+                alert("Please enter your email.");
+                return false;
+            }
+
+            if (password === "") {
+                alert("Please enter your password.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
 
 </body>
 </html>

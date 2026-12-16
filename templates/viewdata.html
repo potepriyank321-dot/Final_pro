@@ -8,6 +8,7 @@
 
 </head>
 <body>
+    {% include 'msg.html' %}
     {% include 'nav.html' %}
 
     <h1><i>Registered Student</i></h1>
@@ -41,5 +42,13 @@
 
 
     </table>
+    <script>
+       setTimeout(() => {
+            let a=document.getElementById("msg")
+            if (a){
+                    a.remove()
+            }
+        }, 2000);
+    </script>
 </body>
 </html>

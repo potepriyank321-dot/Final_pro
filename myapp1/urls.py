@@ -18,9 +18,12 @@ urlpatterns = [
   path('logout',views.logout),
   path('add_cookie',views.add_cookie),
   path('view_cookie',views.view_cookie),
-  path('file_upload/',views.file_upload),
-  path('file_save',views.file_save),
+  path('file_upload/', views.file_upload, name='file_upload'),
+
+  path('file_save/', views.file_save, name='file_save'),
   path('form/',views.form),
   path('chart/', views.chart, name='chart'),
   path('chart-data/', views.chart_data, name='chart_data'),
+  path('test-gemini/', views.test_gemini, name='test_gemini'),
+  path('image-analysis/', views.image_analysis, name='image_analysis'),
 ]   

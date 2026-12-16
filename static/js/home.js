@@ -1,27 +1,4 @@
-// function down() {
-//     document.body.style.background = "linear-gradient(purple, black)";
-//     document.body.style.height = "100vh";
-// }
-
-// function up() {
-//     document.body.style.background = "linear-gradient(black, purple)";
-//     document.body.style.height = "100vh";
-// }
-
-
 // Background Color Change
-function down() {
-    document.body.style.background =
-        "linear-gradient(to right, #e9d5ff, #d8b4fe, #ffffff)";
-}
-
-function up() {
-    document.body.style.background =
-        "linear-gradient(to right, #f3e8ff, #ffffff)";
-}
-
-
-// Heading Color Change
 
 function down() {
     document.body.style.background =
@@ -32,15 +9,80 @@ function up() {
     document.body.style.background =
         "linear-gradient(135deg, #f3e8ff, #ffffff)";
 }
+
+
+// Heading Color Change
+
+function headingDown() {
+    document.querySelectorAll("h1").forEach(function (heading) {
+        heading.style.color = "#9333ea";
+    });
+}
+
+function headingUp() {
+    document.querySelectorAll("h1").forEach(function (heading) {
+        heading.style.color = "#4b0082";
+    });
+}
+
+
 // Image Effect
+
 function imageDown() {
-    document.querySelector("img").style.transform = "scale(1.05)";
-    document.querySelector("img").style.boxShadow =
-        "0 8px 25px rgba(126, 34, 206, 0.35)";
+    document.querySelector("#aiImage").style.transform = "scale(1.05)";
 }
 
 function imageUp() {
-    document.querySelector("img").style.transform = "scale(1)";
-    document.querySelector("img").style.boxShadow =
-        "0 5px 18px rgba(75, 0, 130, 0.25)";
+    document.querySelector("#aiImage").style.transform = "scale(1)";
 }
+
+
+// Gemini AI Image Recognition
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const aiImage = document.getElementById("aiImage");
+    const aiDescription = document.getElementById("aiDescription");
+    const aiText = document.getElementById("aiText");
+
+    console.log("JavaScript loaded!");
+
+    aiImage.addEventListener("mouseenter", function () {
+
+        console.log("Image hovered!");
+
+        aiDescription.classList.add("show");
+
+        aiText.innerText = "Gemini AI is analysing...";
+
+        fetch("/image-analysis/?image=IT.jpg")
+
+            .then(response => {
+                console.log("API Status:", response.status);
+
+                if (!response.ok) {
+                    throw new Error("API Error: " + response.status);
+                }
+
+                return response.json();
+            })
+
+            .then(data => {
+
+                console.log("Gemini Response:", data);
+
+                aiText.innerText = data.description;
+
+            })
+
+            .catch(error => {
+
+                console.error("Error:", error);
+
+                aiText.innerText = "Error: " + error.message;
+
+            });
+
+    });
+
+});
